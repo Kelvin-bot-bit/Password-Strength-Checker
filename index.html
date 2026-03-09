@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Checker</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header style="display:flex; align-items:center; gap:10px; justify-content:space-between;">
+  <div>
+    <h1>Password<br><span>Strength</span> Check</h1>
+    <p class="subtitle">Entropy analysis · Dictionary detection · Crack-time estimation<br>
+    Passwords are never stored or transmitted.</p>
+  </div>
+  <button id="theme-toggle" class="toggle-btn">🌙</button>
+</header>
+
+<div class="input-wrap">
+<label class="input-label" for="password-input">Enter password</label>
+
+<div class="input-field-wrap">
+<input id="password-input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type a password…">
+<button class="toggle-btn" id="toggle-vis">👁</button>
+</div>
+</div>
+
+<div class="meter-wrap">
+<div class="meter-header">
+<span class="meter-label">Strength</span>
+<span class="strength-label" id="strength-label">—</span>
+</div>
+
+<div class="meter-bars">
+<div class="meter-bar"></div>
+<div class="meter-bar"></div>
+<div class="meter-bar"></div>
+<div class="meter-bar"></div>
+<div class="meter-bar"></div>
+</div>
+</div>
+
+<div class="empty-state" id="empty-state">
+<span class="big-icon">🔐</span>
+Start typing to analyze your password in real-time.
+</div>
+
+<div class="checks-grid" id="checks-grid">
+<div class="check-item" id="chk-length"><span class="check-dot"></span>12+ characters</div>
+<div class="check-item" id="chk-upper"><span class="check-dot"></span>Uppercase letter</div>
+<div class="check-item" id="chk-lower"><span class="check-dot"></span>Lowercase letter</div>
+<div class="check-item" id="chk-number"><span class="check-dot"></span>Number</div>
+<div class="check-item" id="chk-special"><span class="check-dot"></span>Special character</div>
+<div class="check-item" id="chk-nodict"><span class="check-dot"></span>Not a dictionary word</div>
+</div>
+
+<div class="stats-grid" id="stats-grid">
+
+<div class="stat-cell">
+<div class="stat-key">Score</div>
+<div class="stat-val highlight" id="stat-score">—</div>
+</div>
+
+<div class="stat-cell">
+<div class="stat-key">Crack Time</div>
+<div class="stat-val" id="stat-crack">—</div>
+</div>
+
+<div class="stat-cell">
+<div class="stat-key">Entropy</div>
+<div class="stat-val" id="stat-entropy">—</div>
+</div>
+
+<div class="stat-cell">
+<div class="stat-key">Guesses (log₁₀)</div>
+<div class="stat-val" id="stat-guesses">—</div>
+</div>
+
+</div>
+
+<div class="entropy-section" id="entropy-section">
+
+<div class="entropy-header">
+<span class="meter-label">Entropy</span>
+<span class="meter-label" id="entropy-val">0 bits</span>
+</div>
+
+<div class="entropy-track">
+<div class="entropy-fill" id="entropy-fill"></div>
+</div>
+
+</div>
+
+<div class="feedback-wrap" id="feedback-wrap">
+
+<div class="feedback-section" id="warning-section" style="display:none">
+<div class="feedback-title">⚠ Warning</div>
+<ul class="feedback-list" id="warning-list"></ul>
+</div>
+
+<div class="feedback-section">
+<div class="feedback-title">↗ Suggestions</div>
+<ul class="feedback-list" id="suggestion-list"></ul>
+</div>
+
+</div>
+
+<footer>
+Analysis powered by zxcvbn · No data leaves your browser
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
